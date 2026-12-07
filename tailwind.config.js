@@ -26,6 +26,8 @@ module.exports = {
             },
 
             colors: {
+                ...colors,
+
                 black: '#17130c',
 
                 primary: colors.amber,
