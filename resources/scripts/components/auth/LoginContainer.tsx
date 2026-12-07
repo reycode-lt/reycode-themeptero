@@ -112,7 +112,7 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
                     <div css={tw`mt-6 text-center`}>
                         <Link
                             to={'/auth/password'}
-                            css={tw`text-xs text-neutral-700 tracking-wide no-underline uppercase hover:text-neutral-900`}
+                            css={tw`text-xs text-neutral-400 tracking-wide no-underline uppercase hover:text-white`}
                         >
                             Forgot password?
                         </Link>

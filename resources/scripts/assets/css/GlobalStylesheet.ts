@@ -16,10 +16,15 @@ export default createGlobalStyle`
     }
 
     body {
-        ${tw`font-sans bg-comic-cream text-neutral-200`};
+        ${tw`font-sans text-neutral-200`};
         letter-spacing: 0.015em;
-        background-image: radial-gradient(rgba(58, 47, 26, 0.08) 1.5px, transparent 1.5px);
-        background-size: 14px 14px;
+        background-color: #0b1026;
+        background-image:
+            radial-gradient(ellipse 80% 50% at 20% -10%, rgba(124, 58, 237, 0.45), transparent),
+            radial-gradient(ellipse 60% 50% at 85% 10%, rgba(34, 211, 238, 0.3), transparent),
+            radial-gradient(ellipse 70% 60% at 80% 100%, rgba(236, 72, 153, 0.28), transparent),
+            radial-gradient(ellipse 60% 50% at 10% 90%, rgba(59, 130, 246, 0.3), transparent);
+        background-attachment: fixed;
     }
 
     h1, h2, h3, h4, h5, h6 {
@@ -59,7 +64,7 @@ export default createGlobalStyle`
         border-right-width: 4px;
         border-left-width: 4px;
         -webkit-border-radius: 9px 4px;
-        -webkit-box-shadow: inset 0 0 0 1px #17130c, inset 0 0 0 4px #ffd23f;
+        -webkit-box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), inset 0 0 0 4px rgba(255, 255, 255, 0.15);
     }
 
     ::-webkit-scrollbar-track-piece {

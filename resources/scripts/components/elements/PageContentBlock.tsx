@@ -29,23 +29,23 @@ const PageContentBlock: React.FC<PageContentBlockProps> = ({ title, showFlashKey
                     {children}
                 </ContentContainer>
                 <ContentContainer css={tw`mb-4`}>
-                    <p css={tw`text-center text-neutral-700 text-xs mb-2`}>
+                    <p css={tw`text-center text-neutral-400 text-xs mb-2`}>
                         Butuh bantuan? Chat WhatsApp{' '}
                         <a
                             rel={'noopener nofollow noreferrer'}
                             href={'https://wa.me/6281260512743'}
                             target={'_blank'}
-                            css={tw`text-green-600 underline hover:text-green-700`}
+                            css={tw`text-green-400 underline hover:text-green-300`}
                         >
                             6281260512743
                         </a>
                     </p>
-                    <p css={tw`text-center text-neutral-700 text-xs`}>
+                    <p css={tw`text-center text-neutral-400 text-xs`}>
                         <a
                             rel={'noopener nofollow noreferrer'}
                             href={'https://pterodactyl.io'}
                             target={'_blank'}
-                            css={tw`no-underline text-neutral-700 hover:text-neutral-900`}
+                            css={tw`no-underline text-neutral-400 hover:text-white`}
                         >
                             Pterodactyl&reg;
                         </a>

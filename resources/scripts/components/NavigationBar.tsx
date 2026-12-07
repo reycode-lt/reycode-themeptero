@@ -30,17 +30,17 @@ const RightNavigation = styled.div`
     & > a,
     & > button,
     & > .navigation-link {
-        ${tw`flex items-center h-full no-underline text-black px-6 cursor-pointer transition-all duration-150`};
+        ${tw`flex items-center h-full no-underline text-neutral-200 px-6 cursor-pointer transition-all duration-150`};
 
         &:active,
         &:hover {
-            ${tw`text-comic-yellow bg-black`};
+            ${tw`text-white bg-white/10`};
         }
 
         &:active,
         &:hover,
         &.active {
-            box-shadow: inset 0 -3px #17130c;
+            box-shadow: inset 0 -3px #ffffff;
         }
     }
 `;
@@ -62,7 +62,7 @@ export default () => {
     };
 
     return (
-        <div className={'w-full bg-comic-yellow border-b-[3px] border-black shadow-comic-sm overflow-x-auto'}>
+        <div className={'w-full bg-white/10 backdrop-blur-xl border-b border-white/10 overflow-x-auto'}>
             <SpinnerOverlay visible={isLoggingOut} />
 
             <div className={'mx-auto w-full flex items-center h-[3.5rem] max-w-[1200px]'}>
@@ -70,7 +70,7 @@ export default () => {
                     <Link
                         to={'/'}
                         className={
-                            'text-2xl font-header font-medium px-4 no-underline text-black hover:text-black transition-colors duration-150'
+                            'text-2xl font-header font-medium px-4 py-1 mx-2 no-underline text-yellow-200 bg-white/10 border border-white/20 backdrop-blur-xl rounded-full hover:text-yellow-100 transition-colors duration-150'
                         }
                     >
                         {name}

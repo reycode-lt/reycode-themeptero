@@ -3,7 +3,7 @@ import styled from 'styled-components/macro';
 import tw, { theme } from 'twin.macro';
 
 const SubNavigation = styled.div`
-    ${tw`w-full bg-neutral-700 shadow overflow-x-auto`};
+    ${tw`w-full bg-white/5 backdrop-blur-xl border-b border-white/10 shadow overflow-x-auto`};
 
     & > div {
         ${tw`flex items-center text-sm mx-auto px-2`};
@@ -23,8 +23,8 @@ const SubNavigation = styled.div`
 
             &:active,
             &.active {
-                ${tw`text-neutral-100`};
-                box-shadow: inset 0 -2px ${theme`colors.comic.yellow`.toString()};
+                ${tw`text-white`};
+                box-shadow: inset 0 -2px ${theme`colors.white`.toString()};
             }
         }
     }

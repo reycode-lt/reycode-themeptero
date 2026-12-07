@@ -1,18 +1,5 @@
 const colors = require('tailwindcss/colors');
 
-const gray = {
-    50: '#fffdf4',
-    100: '#f8e9bd',
-    200: '#f3dd9a',
-    300: '#e8c96a',
-    400: '#d9b64a',
-    500: '#b8933a',
-    600: '#8a6d2b',
-    700: '#5c4a22',
-    800: '#3a2f1a',
-    900: '#241c0e',
-};
-
 module.exports = {
     content: [
         './resources/scripts/**/*.{js,ts,tsx}',
@@ -32,15 +19,9 @@ module.exports = {
 
                 primary: colors.amber,
 
-                gray: gray,
+                gray: colors.gray,
 
-                neutral: gray,
-
-                comic: {
-                    yellow: '#ffd23f',
-                    cream: '#f8e9bd',
-                    red: '#e63946',
-                },
+                neutral: colors.neutral,
             },
 
             fontSize: {
@@ -52,9 +33,8 @@ module.exports = {
             },
 
             boxShadow: {
-                comic: '4px 4px 0 #17130c',
-                'comic-lg': '6px 6px 0 #17130c',
-                'comic-sm': '2px 2px 0 #17130c',
+                glass: '0 8px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25)',
+                'glass-lg': '0 16px 48px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3)',
             },
 
             borderColor: theme => ({

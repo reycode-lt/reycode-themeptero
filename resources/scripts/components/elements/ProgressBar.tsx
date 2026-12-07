@@ -11,9 +11,9 @@ import { CSSTransition } from 'react-transition-group';
 import tw from 'twin.macro';
 
 const BarFill = styled.div`
-    ${tw`h-full bg-comic-yellow`};
+    ${tw`h-full bg-gradient-to-r from-white to-cyan-300`};
     transition: 250ms ease-in-out;
-    box-shadow: 0 -2px 10px 2px hsl(46, 100%, 62%);
+    box-shadow: 0 -2px 10px 2px rgba(103, 232, 249, 0.7);
 `;
 
 type Timer = ReturnType<typeof setTimeout>;

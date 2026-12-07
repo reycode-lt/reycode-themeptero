@@ -50,7 +50,7 @@ const BackupContainer = () => {
                 {({ items }) =>
                     !items.length ? (
                         !backupLimit ? null : (
-                            <p css={tw`text-center text-sm text-neutral-700`}>
+                            <p css={tw`text-center text-sm text-neutral-400`}>
                                 {page > 1
                                     ? "Looks like we've run out of backups to show you, try going back a page."
                                     : 'It looks like there are no backups currently stored for this server.'}
@@ -64,14 +64,14 @@ const BackupContainer = () => {
                 }
             </Pagination>
             {backupLimit === 0 && (
-                <p css={tw`text-center text-sm text-neutral-700`}>
+                <p css={tw`text-center text-sm text-neutral-400`}>
                     Backups cannot be created for this server because the backup limit is set to 0.
                 </p>
             )}
             <Can action={'backup.create'}>
                 <div css={tw`mt-6 sm:flex items-center justify-end`}>
                     {backupLimit > 0 && backups.backupCount > 0 && (
-                        <p css={tw`text-sm text-neutral-700 mb-4 sm:mr-6 sm:mb-0`}>
+                        <p css={tw`text-sm text-neutral-400 mb-4 sm:mr-6 sm:mb-0`}>
                             {backups.backupCount} of {backupLimit} backups have been created for this server.
                         </p>
                     )}

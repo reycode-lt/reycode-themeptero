@@ -42,9 +42,9 @@ export default ({ renderLeft, withinFileEditor, isNewFile }: Props) => {
             });
 
     return (
-        <div css={tw`flex flex-grow-0 items-center text-sm text-neutral-700 overflow-x-hidden`}>
-            {renderLeft || <div css={tw`w-12`} />}/<span css={tw`px-1 text-neutral-700`}>home</span>/
-            <NavLink to={`/server/${id}/files`} css={tw`px-1 text-neutral-800 no-underline hover:text-black`}>
+        <div css={tw`flex flex-grow-0 items-center text-sm text-neutral-400 overflow-x-hidden`}>
+            {renderLeft || <div css={tw`w-12`} />}/<span css={tw`px-1 text-neutral-400`}>home</span>/
+            <NavLink to={`/server/${id}/files`} css={tw`px-1 text-neutral-200 no-underline hover:text-white`}>
                 container
             </NavLink>
             /
@@ -53,21 +53,21 @@ export default ({ renderLeft, withinFileEditor, isNewFile }: Props) => {
                     <React.Fragment key={index}>
                         <NavLink
                             to={`/server/${id}/files#${encodePathSegments(crumb.path)}`}
-                            css={tw`px-1 text-neutral-800 no-underline hover:text-black`}
+                            css={tw`px-1 text-neutral-200 no-underline hover:text-white`}
                         >
                             {crumb.name}
                         </NavLink>
                         /
                     </React.Fragment>
                 ) : (
-                    <span key={index} css={tw`px-1 text-neutral-700`}>
+                    <span key={index} css={tw`px-1 text-neutral-400`}>
                         {crumb.name}
                     </span>
                 )
             )}
             {file && (
                 <React.Fragment>
-                    <span css={tw`px-1 text-neutral-700`}>{file}</span>
+                    <span css={tw`px-1 text-neutral-400`}>{file}</span>
                 </React.Fragment>
             )}
         </div>

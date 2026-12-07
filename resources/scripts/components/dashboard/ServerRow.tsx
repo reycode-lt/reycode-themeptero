@@ -26,7 +26,7 @@ const isAlarmState = (current: number, limit: number): boolean => limit > 0 && c
 
 const Icon = memo(
     styled(FontAwesomeIcon)<{ $alarm: boolean }>`
-        ${(props) => (props.$alarm ? tw`text-red-600` : tw`text-neutral-700`)};
+        ${(props) => (props.$alarm ? tw`text-red-400` : tw`text-neutral-300`)};
     `,
     isEqual
 );
@@ -34,7 +34,7 @@ const Icon = memo(
 const IconDescription = styled.p<{ $alarm: boolean }>`
     ${tw`text-sm ml-2`};
 
-    ${(props) => (props.$alarm ? tw`text-red-600` : tw`text-neutral-600`)};
+    ${(props) => (props.$alarm ? tw`text-red-400` : tw`text-neutral-400`)};
 `;
 
 const StatusIndicatorBox = styled(GreyRowBox)<{ $status: ServerPowerState | undefined }>`
@@ -110,19 +110,19 @@ export default ({ server, className }: { server: Server; className?: string }) =
                 </div>
 
                 <div>
-                    <p css={tw`text-lg text-black break-words`}>{server.name}</p>
+                    <p css={tw`text-lg text-white break-words`}>{server.name}</p>
 
                     {!!server.description && (
-                        <p css={tw`text-sm text-neutral-700 break-words line-clamp-2`}>{server.description}</p>
+                        <p css={tw`text-sm text-neutral-400 break-words line-clamp-2`}>{server.description}</p>
                     )}
                 </div>
             </div>
 
             <div css={tw`flex-1 ml-4 lg:block lg:col-span-2 hidden`}>
                 <div css={tw`flex justify-center`}>
-                    <FontAwesomeIcon icon={faEthernet} css={tw`text-neutral-700`} />
+                    <FontAwesomeIcon icon={faEthernet} css={tw`text-neutral-400`} />
 
-                    <p css={tw`text-sm text-neutral-600 ml-2`}>
+                    <p css={tw`text-sm text-neutral-400 ml-2`}>
                         {server.allocations
                             .filter((alloc) => alloc.isDefault)
                             .map((allocation) => (
@@ -138,19 +138,19 @@ export default ({ server, className }: { server: Server; className?: string }) =
                 {!stats || isSuspended || server.isNodeUnderMaintenance ? (
                     isSuspended ? (
                         <div css={tw`flex-1 text-center`}>
-                            <span css={tw`bg-red-500 rounded px-2 py-1 text-red-100 text-xs`}>
+                            <span css={tw`bg-red-500/20 border border-red-400/40 rounded-full px-2 py-1 text-red-300 text-xs`}>
                                 {server.status === 'suspended' ? 'Suspended' : 'Connection Error'}
                             </span>
                         </div>
                     ) : server.isNodeUnderMaintenance ? (
                         <div css={tw`flex-1 text-center`}>
-                            <span css={tw`bg-yellow-500 rounded px-2 py-1 text-yellow-100 text-xs`}>
+                            <span css={tw`bg-yellow-500/20 border border-yellow-400/40 rounded-full px-2 py-1 text-yellow-300 text-xs`}>
                                 Under Maintenance
                             </span>
                         </div>
                     ) : server.isTransferring || server.status ? (
                         <div css={tw`flex-1 text-center`}>
-                            <span css={tw`bg-neutral-500 rounded px-2 py-1 text-neutral-100 text-xs`}>
+                            <span css={tw`bg-white/10 border border-white/20 rounded-full px-2 py-1 text-neutral-200 text-xs`}>
                                 {server.isTransferring
                                     ? 'Transferring'
                                     : server.status === 'installing'
@@ -174,7 +174,7 @@ export default ({ server, className }: { server: Server; className?: string }) =
                                 </IconDescription>
                             </div>
 
-                            <p css={tw`text-xs text-neutral-600 text-center mt-1`}>of {cpuLimit}</p>
+                            <p css={tw`text-xs text-neutral-400 text-center mt-1`}>of {cpuLimit}</p>
                         </div>
 
                         <div css={tw`flex-1 ml-4 sm:block hidden`}>
@@ -186,7 +186,7 @@ export default ({ server, className }: { server: Server; className?: string }) =
                                 </IconDescription>
                             </div>
 
-                            <p css={tw`text-xs text-neutral-600 text-center mt-1`}>of {memoryLimit}</p>
+                            <p css={tw`text-xs text-neutral-400 text-center mt-1`}>of {memoryLimit}</p>
                         </div>
 
                         <div css={tw`flex-1 ml-4 sm:block hidden`}>
@@ -198,7 +198,7 @@ export default ({ server, className }: { server: Server; className?: string }) =
                                 </IconDescription>
                             </div>
 
-                            <p css={tw`text-xs text-neutral-600 text-center mt-1`}>of {diskLimit}</p>
+                            <p css={tw`text-xs text-neutral-400 text-center mt-1`}>of {diskLimit}</p>
                         </div>
                     </React.Fragment>
                 )}

@@ -59,7 +59,7 @@ export default () => {
             ) : (
                 <>
                     {schedules.length === 0 ? (
-                        <p css={tw`text-sm text-center text-neutral-700`}>
+                        <p css={tw`text-sm text-center text-neutral-400`}>
                             There are no schedules configured for this server.
                         </p>
                     ) : (

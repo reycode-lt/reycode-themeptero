@@ -35,15 +35,22 @@ const Container = styled.div`
 
 export default forwardRef<HTMLFormElement, Props>(({ title, ...props }, ref) => (
     <Container>
-        {title && <h2 css={tw`text-3xl text-center text-black font-medium py-4`}>{title}</h2>}
+        {title && <h2 css={tw`text-3xl text-center text-white font-medium py-4`}>{title}</h2>}
 
         <FlashMessageRender css={tw`mb-2 px-1`} />
 
         <Form {...props} ref={ref}>
-            <div css={tw`md:flex w-full bg-comic-cream border-[3px] border-black shadow-comic-lg rounded-lg p-6 md:pl-0 mx-1`}>
-                <div css={tw`flex-none select-none mb-6 md:mb-0 self-center`}>
-                    <div css={tw`block w-48 md:w-64 mx-auto bg-comic-yellow border-[3px] border-black shadow-comic rounded-lg px-4 py-6 text-center`}>
-                        <span css={tw`font-header font-medium text-3xl text-black`}>ReyCode</span>
+            <div
+                css={tw`md:flex w-full bg-white/10 backdrop-blur-2xl border border-white/25 shadow-glass rounded-3xl p-6 md:p-8 gap-6 items-center mx-1`}
+            >
+                <div css={tw`flex-none select-none mb-6 md:mb-0`}>
+                    <div
+                        css={tw`block w-48 md:w-56 mx-auto bg-white/10 border border-white/30 shadow-glass rounded-2xl px-4 py-6 text-center`}
+                    >
+                        <span css={tw`font-header font-medium text-3xl text-white`}>
+                            ReyCode<span css={tw`text-yellow-200`}>DGTL</span>
+                        </span>
+                        <p css={tw`text-white/60 text-xs tracking-widest uppercase mt-2`}>Pterodactyl Panel</p>
                     </div>
                 </div>
 
@@ -51,13 +58,24 @@ export default forwardRef<HTMLFormElement, Props>(({ title, ...props }, ref) => 
             </div>
         </Form>
 
-        <p css={tw`text-center text-neutral-700 text-xs mt-4`}>
+        <p css={tw`text-center text-neutral-400 text-xs mt-4`}>
+            Butuh bantuan? Chat WhatsApp{' '}
+            <a
+                rel={'noopener nofollow noreferrer'}
+                href={'https://wa.me/6281260512743'}
+                target={'_blank'}
+                css={tw`text-green-400 underline hover:text-green-300`}
+            >
+                6281260512743
+            </a>
+        </p>
+        <p css={tw`text-center text-neutral-400 text-xs mt-2`}>
             &copy; 2015 - {new Date().getFullYear()}&nbsp;
             <a
                 rel={'noopener nofollow noreferrer'}
                 href={'https://pterodactyl.io'}
                 target={'_blank'}
-                css={tw`no-underline text-neutral-700 hover:text-neutral-900`}
+                css={tw`no-underline text-neutral-400 hover:text-white`}
             >
                 Pterodactyl Software
             </a>

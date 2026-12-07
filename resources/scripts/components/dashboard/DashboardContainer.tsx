@@ -84,31 +84,44 @@ export default () => {
 
     return (
         <PageContentBlock title={'Dashboard'} showFlashKey={'dashboard'}>
-            <div css={tw`mb-4 bg-white border-[3px] border-black shadow-comic-lg rounded-lg px-6 py-5`}>
+            <div css={tw`mb-4 bg-white/10 backdrop-blur-2xl border border-white/25 shadow-glass rounded-3xl px-6 py-5`}>
                 <div css={tw`flex flex-wrap items-center gap-3`}>
-                    <h1 css={tw`text-2xl font-header font-medium text-black`}>
+                    <h1 css={tw`text-2xl font-header font-medium text-white`}>
                         Halo, {greeting}, {username}!
                     </h1>
                     <span
-                        css={tw`bg-comic-yellow text-black text-sm font-bold border-[3px] border-black shadow-comic rounded-full px-4 py-1`}
+                        css={tw`bg-white/10 text-white text-sm font-bold border border-white/30 backdrop-blur-xl rounded-full px-4 py-1`}
                     >
                         {rootAdmin ? 'Admin' : 'User'}
                     </span>
                 </div>
-                {servers && (
-                    <div css={tw`mt-4`}>
-                        <span
-                            css={tw`bg-comic-yellow text-black font-bold border-[3px] border-black shadow-comic rounded-full px-4 py-2`}
-                        >
-                            {servers.pagination.total} server
-                        </span>
-                    </div>
-                )}
+            </div>
+
+            <div css={tw`mb-4 grid gap-4 sm:grid-cols-2`}>
+                <div css={tw`bg-white/10 backdrop-blur-2xl border border-white/25 shadow-glass rounded-3xl px-6 py-5`}>
+                    <p css={tw`text-xs uppercase tracking-widest text-neutral-300`}>Total Server</p>
+                    <p css={tw`text-4xl font-header font-medium text-white mt-1`}>
+                        {servers ? servers.pagination.total : '…'}
+                    </p>
+                    <p css={tw`text-sm text-neutral-300 mt-1`}>server di akun kamu</p>
+                </div>
+                <div css={tw`bg-white/10 backdrop-blur-2xl border border-white/25 shadow-glass rounded-3xl px-6 py-5`}>
+                    <p css={tw`text-xs uppercase tracking-widest text-neutral-300`}>Butuh Bantuan?</p>
+                    <p css={tw`text-lg font-header font-medium text-white mt-1`}>Chat WhatsApp kami</p>
+                    <a
+                        href={'https://wa.me/6281260512743'}
+                        target={'_blank'}
+                        rel={'noopener nofollow noreferrer'}
+                        css={tw`mt-3 inline-flex items-center bg-green-500/80 hover:bg-green-500 text-white font-bold border border-green-400/40 backdrop-blur-xl rounded-full px-5 py-2 no-underline transition-colors duration-150`}
+                    >
+                        6281260512743
+                    </a>
+                </div>
             </div>
 
             {rootAdmin && (
                 <div css={tw`mb-2 flex justify-end items-center`}>
-                    <p css={tw`uppercase text-xs text-neutral-700 mr-2`}>
+                    <p css={tw`uppercase text-xs text-neutral-400 mr-2`}>
                         {showOnlyAdmin ? "Showing others' servers" : 'Showing your servers'}
                     </p>
 
@@ -130,7 +143,7 @@ export default () => {
                                 <ServerRow key={server.uuid} server={server} css={index > 0 ? tw`mt-2` : undefined} />
                             ))
                         ) : (
-                            <p css={tw`text-center text-sm text-neutral-700`}>
+                            <p css={tw`text-center text-sm text-neutral-400`}>
                                 {showOnlyAdmin
                                     ? 'There are no other servers to display.'
                                     : 'There are no servers associated with your account.'}

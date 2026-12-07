@@ -87,7 +87,7 @@
                                 <div>
                                     <input type="text" class="form-control" name="app:background" value="{{ old('app:background', config('app.background')) }}" placeholder="https://example.com/background.jpg" />
 
-                                    <p class="text-muted"><small>Photo URL used as the panel background. Leave empty to use the default comic pattern. Uploading a photo below will replace this URL.</small></p>
+                                    <p class="text-muted"><small>Photo URL used as the panel background. Leave empty to use the default aurora background. Uploading a photo below will replace this URL.</small></p>
                                 </div>
                             </div>
                         </div>
