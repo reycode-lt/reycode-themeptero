@@ -1,0 +1,73 @@
+.button {
+    @apply px-4 py-2 inline-flex items-center justify-center;
+    @apply rounded text-base font-semibold transition-all duration-100;
+    @apply border-[3px] border-black shadow-comic;
+    @apply focus:ring-[3px] focus:ring-offset-2 focus:ring-offset-gray-700 focus:ring-opacity-50;
+
+    &.small {
+        @apply px-4 py-0 h-8 font-normal text-sm focus:ring-2;
+    }
+
+    &.large {
+        @apply px-5 py-3;
+    }
+
+    &.secondary {
+        @apply text-gray-50 bg-transparent;
+
+        &:disabled {
+            background: transparent !important;
+        }
+    }
+
+    &:disabled {
+        @apply cursor-not-allowed;
+    }
+
+    &.square {
+        @apply p-0 w-12 h-12;
+
+        &.small {
+            @apply w-8 h-8;
+        }
+    }
+}
+
+.primary {
+    @apply bg-comic-yellow text-black;
+    @apply hover:bg-yellow-400 active:bg-yellow-400 focus:ring-yellow-600 focus:ring-opacity-75;
+
+    &.secondary {
+        @apply hover:bg-comic-yellow active:bg-comic-yellow;
+    }
+
+    &:disabled {
+        @apply bg-comic-yellow/75 text-black/75;
+    }
+}
+
+.text {
+    @apply bg-comic-cream text-black;
+    @apply hover:bg-gray-200 active:bg-gray-200 focus:ring-gray-300 focus:ring-opacity-50;
+
+    &.secondary {
+        @apply hover:bg-comic-cream active:bg-comic-cream;
+    }
+
+    &:disabled {
+        @apply bg-comic-cream/75 text-black/75;
+    }
+}
+
+.danger {
+    @apply bg-red-600 text-gray-50;
+    @apply hover:bg-red-500 active:bg-red-500 focus:ring-red-400 focus:ring-opacity-75;
+
+    &.secondary {
+        @apply hover:bg-red-600 active:bg-red-600;
+    }
+
+    &:disabled {
+        @apply bg-red-600/75 text-red-50/75;
+    }
+}
