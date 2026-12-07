@@ -4,8 +4,6 @@ import { Form } from 'formik';
 
 import styled from 'styled-components/macro';
 
-import { breakpoint } from '@/theme';
-
 import FlashMessageRender from '@/components/FlashMessageRender';
 
 import tw from 'twin.macro';
@@ -15,46 +13,25 @@ type Props = React.DetailedHTMLProps<React.FormHTMLAttributes<HTMLFormElement>, 
 };
 
 const Container = styled.div`
-    ${breakpoint('sm')`
-        ${tw`w-4/5 mx-auto`}
-    `};
-
-    ${breakpoint('md')`
-        ${tw`p-10`}
-    `};
-
-    ${breakpoint('lg')`
-        ${tw`w-3/5`}
-    `};
-
-    ${breakpoint('xl')`
-        ${tw`w-full`}
-        max-width: 700px;
-    `};
+    ${tw`w-full max-w-md mx-auto px-4`};
 `;
 
 export default forwardRef<HTMLFormElement, Props>(({ title, ...props }, ref) => (
     <Container>
-        {title && <h2 css={tw`text-3xl text-center text-white font-medium py-4`}>{title}</h2>}
-
-        <FlashMessageRender css={tw`mb-2 px-1`} />
+        <FlashMessageRender css={tw`mb-4 px-1`} />
 
         <Form {...props} ref={ref}>
-            <div
-                css={tw`md:flex w-full bg-white/10 backdrop-blur-2xl border border-white/25 shadow-glass rounded-3xl p-6 md:p-8 gap-6 items-center mx-1`}
-            >
-                <div css={tw`flex-none select-none mb-6 md:mb-0`}>
-                    <div
-                        css={tw`block w-48 md:w-56 mx-auto bg-white/10 border border-white/30 shadow-glass rounded-2xl px-4 py-6 text-center`}
-                    >
-                        <span css={tw`font-header font-medium text-3xl text-white`}>
-                            ReyCode<span css={tw`text-yellow-200`}>DGTL</span>
-                        </span>
-                        <p css={tw`text-white/60 text-xs tracking-widest uppercase mt-2`}>Pterodactyl Panel</p>
-                    </div>
+            <div css={tw`w-full bg-white/10 backdrop-blur-2xl border border-white/25 shadow-glass rounded-3xl p-8`}>
+                <div css={tw`text-center select-none`}>
+                    <span css={tw`font-header font-medium text-3xl text-white`}>
+                        ReyCode<span css={tw`text-yellow-200`}>DGTL</span>
+                    </span>
+                    <p css={tw`text-white/60 text-xs tracking-widest uppercase mt-2`}>Pterodactyl Panel</p>
                 </div>
 
-                <div css={tw`flex-1`}>{props.children}</div>
+                {title && <h2 css={tw`text-xl text-center text-white font-semibold mt-6`}>{title}</h2>}
+
+                <div css={tw`mt-6`}>{props.children}</div>
             </div>
         </Form>
 
