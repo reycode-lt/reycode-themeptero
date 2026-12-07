@@ -16,9 +16,9 @@ export default createGlobalStyle`
     }
 
     body {
-        ${tw`font-sans bg-neutral-800 text-neutral-200`};
+        ${tw`font-sans bg-comic-cream text-neutral-200`};
         letter-spacing: 0.015em;
-        background-image: radial-gradient(rgba(248, 233, 189, 0.07) 1.5px, transparent 1.5px);
+        background-image: radial-gradient(rgba(58, 47, 26, 0.08) 1.5px, transparent 1.5px);
         background-size: 14px 14px;
     }
 

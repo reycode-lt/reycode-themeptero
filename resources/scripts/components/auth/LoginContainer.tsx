@@ -35,25 +35,9 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
 
     const { enabled: recaptchaEnabled, siteKey } = useStoreState((state) => state.settings.data!.recaptcha);
 
-    const customBackground = useStoreState((state) => state.settings.data?.background);
-
     useEffect(() => {
         clearFlashes();
     }, []);
-
-    useEffect(() => {
-        if (customBackground) return;
-
-        document.body.style.backgroundColor = '#f8e9bd';
-        document.body.style.backgroundImage = 'radial-gradient(rgba(58, 47, 26, 0.08) 1.5px, transparent 1.5px)';
-        document.body.style.backgroundSize = '14px 14px';
-
-        return () => {
-            document.body.style.backgroundColor = '';
-            document.body.style.backgroundImage = '';
-            document.body.style.backgroundSize = '';
-        };
-    }, [customBackground]);
 
     const onSubmit = (values: Values, { setSubmitting }: FormikHelpers<Values>) => {
         clearFlashes();

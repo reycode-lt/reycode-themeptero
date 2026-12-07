@@ -41,22 +41,6 @@ export default () => {
 
     const rootAdmin = useStoreState((state) => state.user.data!.rootAdmin);
 
-    const customBackground = useStoreState((state) => state.settings.data?.background);
-
-    useEffect(() => {
-        if (customBackground) return;
-
-        document.body.style.backgroundColor = '#f8e9bd';
-        document.body.style.backgroundImage = 'radial-gradient(rgba(58, 47, 26, 0.08) 1.5px, transparent 1.5px)';
-        document.body.style.backgroundSize = '14px 14px';
-
-        return () => {
-            document.body.style.backgroundColor = '';
-            document.body.style.backgroundImage = '';
-            document.body.style.backgroundSize = '';
-        };
-    }, [customBackground]);
-
     const [showOnlyAdmin, setShowOnlyAdmin] = usePersistedState(`${uuid}:show_all_servers`, false);
 
     const { data: servers, error } = useSWR<PaginatedResult<Server>>(
