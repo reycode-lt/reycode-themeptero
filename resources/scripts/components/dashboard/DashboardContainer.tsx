@@ -39,7 +39,19 @@ export default () => {
 
     const uuid = useStoreState((state) => state.user.data!.uuid);
 
+    const username = useStoreState((state) => state.user.data!.username);
+
     const rootAdmin = useStoreState((state) => state.user.data!.rootAdmin);
+
+    const hour = new Date().getHours();
+    const greeting =
+        hour >= 5 && hour < 11
+            ? 'selamat pagi'
+            : hour >= 11 && hour < 15
+            ? 'selamat siang'
+            : hour >= 15 && hour < 19
+            ? 'selamat sore'
+            : 'selamat malam';
 
     const [showOnlyAdmin, setShowOnlyAdmin] = usePersistedState(`${uuid}:show_all_servers`, false);
 
@@ -72,9 +84,26 @@ export default () => {
 
     return (
         <PageContentBlock title={'Dashboard'} showFlashKey={'dashboard'}>
-            <div css={tw`mb-4 bg-comic-yellow border-[3px] border-black shadow-comic rounded-lg px-6 py-4`}>
-                <h1 css={tw`text-2xl font-header font-medium text-black`}>Dashboard</h1>
-                <p css={tw`text-sm text-black`}>Your servers at a glance.</p>
+            <div css={tw`mb-4 bg-white border-[3px] border-black shadow-comic-lg rounded-lg px-6 py-5`}>
+                <div css={tw`flex flex-wrap items-center gap-3`}>
+                    <h1 css={tw`text-2xl font-header font-medium text-black`}>
+                        Halo, {greeting}, {username}!
+                    </h1>
+                    <span
+                        css={tw`bg-comic-yellow text-black text-sm font-bold border-[3px] border-black shadow-comic rounded-full px-4 py-1`}
+                    >
+                        {rootAdmin ? 'Admin' : 'User'}
+                    </span>
+                </div>
+                {servers && (
+                    <div css={tw`mt-4`}>
+                        <span
+                            css={tw`bg-comic-yellow text-black font-bold border-[3px] border-black shadow-comic rounded-full px-4 py-2`}
+                        >
+                            {servers.pagination.total} server
+                        </span>
+                    </div>
+                )}
             </div>
 
             {rootAdmin && (

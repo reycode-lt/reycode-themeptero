@@ -26,7 +26,7 @@ export default ({ title, copyOnClick, icon, color, className, children }: StatBl
 
     return (
         <CopyOnClick text={copyOnClick}>
-            <div className={classNames(styles.stat_block, 'bg-comic-cream', className)}>
+            <div className={classNames(styles.stat_block, 'bg-white', className)}>
                 <div className={classNames(styles.status_bar, color || 'bg-comic-yellow')} />
                 <div className={classNames(styles.icon, color || 'bg-comic-yellow')}>
                     <Icon
