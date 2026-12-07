@@ -43,6 +43,14 @@
                     background-attachment: fixed;
                     color: #e5e7eb;
                 }
+                @if(config('app.background'))
+                .content-wrapper, .right-side {
+                    background-image: url("{{ config('app.background') }}");
+                    background-size: cover;
+                    background-position: center;
+                    background-attachment: fixed;
+                }
+                @endif
                 .content-header > h1, .content-header > h1 small {
                     color: #ffffff;
                 }
