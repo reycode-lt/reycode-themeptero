@@ -94,7 +94,7 @@ class DropdownMenu extends React.PureComponent<Props, State> {
                             this.setState({ visible: false });
                         }}
                         style={{ width: '12rem' }}
-                        css={tw`absolute bg-white/10 backdrop-blur-2xl p-2 rounded-2xl border border-white/25 shadow-glass text-white z-50`}
+                        css={tw`absolute bg-slate-900 p-2 rounded-2xl border border-white/25 shadow-glass text-white z-50`}
                     >
                         {this.props.children}
                     </div>
