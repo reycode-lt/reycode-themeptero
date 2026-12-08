@@ -43,7 +43,7 @@
                     background-attachment: fixed;
                     color: #e5e7eb;
                 }
-                @if(config('app.background'))
+                @if(config('app.background') && !preg_match('/\.(mp4|webm|mov)(\?.*)?$/i', config('app.background')))
                 .content-wrapper, .right-side {
                     background-image: url("{{ config('app.background') }}");
                     background-size: cover;
@@ -155,6 +155,9 @@
         @show
     </head>
     <body class="hold-transition skin-blue fixed sidebar-mini">
+        @if(config('app.background') && preg_match('/\.(mp4|webm|mov)(\?.*)?$/i', config('app.background')))
+            <video src="{{ config('app.background') }}" autoplay muted loop playsinline style="position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; pointer-events: none;"></video>
+        @endif
         <div class="wrapper">
             <header class="main-header">
                 <a href="{{ route('index') }}" class="logo">

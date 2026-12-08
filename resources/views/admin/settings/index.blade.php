@@ -87,7 +87,7 @@
                                 <div>
                                     <input type="text" class="form-control" name="app:background" value="{{ old('app:background', config('app.background')) }}" placeholder="https://example.com/background.jpg" />
 
-                                    <p class="text-muted"><small>Photo URL used as the panel background. Leave empty to use the default aurora background. Uploading a photo below will replace this URL.</small></p>
+                                    <p class="text-muted"><small>Photo or video URL used as the panel background. Leave empty to use the default aurora background. Uploading a file below will replace this URL.</small></p>
                                 </div>
                             </div>
                         </div>
@@ -109,12 +109,12 @@
                 <form action="{{ route('admin.settings.background') }}" method="POST" enctype="multipart/form-data">
                     <div class="box-body">
                         <div class="form-group">
-                            <label class="control-label">Upload Background Photo</label>
+                            <label class="control-label">Upload Background Photo or Video</label>
 
                             <div>
-                                <input type="file" name="background" accept="image/jpeg,image/png,image/webp" />
+                                <input type="file" name="background" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" />
 
-                                <p class="text-muted"><small>Upload a photo to use as the panel background. It will replace the URL above. Max 2 MB, JPG, PNG or WebP.</small></p>
+                                <p class="text-muted"><small>Upload a photo or video to use as the panel background. It will replace the URL above. Max 10 MB, JPG, PNG, WebP, MP4 or WebM.</small></p>
                             </div>
                         </div>
 
@@ -123,7 +123,11 @@
                                 <label class="control-label">Current Background</label>
 
                                 <div>
-                                    <img src="{{ config('app.background') }}" alt="Current background" style="max-width: 320px; border: 3px solid #17130c;" />
+                                    @if(preg_match('/\.(mp4|webm|mov)(\?.*)?$/i', config('app.background')))
+                                        <video src="{{ config('app.background') }}" controls muted loop style="max-width: 320px; border: 3px solid #17130c;"></video>
+                                    @else
+                                        <img src="{{ config('app.background') }}" alt="Current background" style="max-width: 320px; border: 3px solid #17130c;" />
+                                    @endif
                                 </div>
                             </div>
                         @endif

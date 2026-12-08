@@ -64,16 +64,40 @@ interface ExtendedWindow extends Window {
 
 setupInterceptors(history);
 
+const isVideoBackground = (url: string) => /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
+
 const ThemeBackground = () => {
     const background = useStoreState((state) => state.settings.data?.background);
 
     useEffect(() => {
-        if (background) {
-            document.body.style.backgroundImage = `url("${background}")`;
-            document.body.style.backgroundSize = 'cover';
-            document.body.style.backgroundPosition = 'center';
-            document.body.style.backgroundAttachment = 'fixed';
+        if (!background) return;
+
+        if (isVideoBackground(background)) {
+            const video = document.createElement('video');
+            video.src = background;
+            video.autoplay = true;
+            video.muted = true;
+            video.loop = true;
+            video.playsInline = true;
+            video.style.position = 'fixed';
+            video.style.inset = '0';
+            video.style.width = '100%';
+            video.style.height = '100%';
+            video.style.objectFit = 'cover';
+            video.style.zIndex = '-1';
+            video.style.pointerEvents = 'none';
+            document.body.appendChild(video);
+            video.play().catch(() => undefined);
+
+            return () => {
+                video.remove();
+            };
         }
+
+        document.body.style.backgroundImage = `url("${background}")`;
+        document.body.style.backgroundSize = 'cover';
+        document.body.style.backgroundPosition = 'center';
+        document.body.style.backgroundAttachment = 'fixed';
 
         return () => {
             document.body.style.backgroundImage = '';

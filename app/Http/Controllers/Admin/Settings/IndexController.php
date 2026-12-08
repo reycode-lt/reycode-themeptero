@@ -61,7 +61,7 @@ class IndexController extends Controller
     public function uploadBackground(Request $request): RedirectResponse
     {
         Validator::make($request->all(), [
-            'background' => 'required|image|mimes:jpeg,png,webp|max:2048',
+            'background' => 'required|file|mimes:jpeg,png,jpg,webp,mp4,webm|max:10240',
         ])->validate();
 
         $directory = public_path('theme');
