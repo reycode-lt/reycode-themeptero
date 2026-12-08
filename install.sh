@@ -36,7 +36,7 @@ fi
 mkdir -p "$BACKUP_DIR"
 
 echo "Backup file lama..."
-tar -czf "$BACKUP_FILE" -C "$PANEL_DIR" tailwind.config.js package.json resources/scripts app/Http/ViewComposers app/Http/Controllers/Admin/Settings app/Http/Requests/Admin/Settings resources/views/admin/settings/index.blade.php resources/views/layouts/admin.blade.php routes/admin.php public/assets
+tar -czf "$BACKUP_FILE" -C "$PANEL_DIR" tailwind.config.js package.json resources/scripts app/Http/ViewComposers app/Http/Controllers/Admin/Settings app/Http/Requests/Admin/Settings app/Providers/SettingsServiceProvider.php resources/views/admin/settings/index.blade.php resources/views/layouts/admin.blade.php routes/admin.php public/assets
 echo "Backup tersimpan di: $BACKUP_FILE"
 
 echo "Salin file tema..."
