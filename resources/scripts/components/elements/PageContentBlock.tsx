@@ -8,6 +8,10 @@ import tw from 'twin.macro';
 
 import FlashMessageRender from '@/components/FlashMessageRender';
 
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+
 export interface PageContentBlockProps {
     title?: string;
     className?: string;
@@ -30,14 +34,15 @@ const PageContentBlock: React.FC<PageContentBlockProps> = ({ title, showFlashKey
                 </ContentContainer>
                 <ContentContainer css={tw`mb-4`}>
                     <p css={tw`text-center text-neutral-400 text-xs mb-2`}>
-                        Butuh bantuan? Chat WhatsApp{' '}
+                        Butuh bantuan? Chat WhatsApp kami{' '}
                         <a
                             rel={'noopener nofollow noreferrer'}
                             href={'https://wa.me/6281260512743'}
                             target={'_blank'}
-                            css={tw`text-green-400 underline hover:text-green-300`}
+                            aria-label={'Chat WhatsApp'}
+                            css={tw`text-green-400 hover:text-green-300 no-underline`}
                         >
-                            6281260512743
+                            <FontAwesomeIcon icon={faWhatsapp} css={tw`text-sm`} />
                         </a>
                     </p>
                     <p css={tw`text-center text-neutral-400 text-xs`}>
