@@ -23,7 +23,7 @@
   }
 
   & .items_container {
-    @apply absolute right-0 mt-2 origin-top-right bg-white/10 backdrop-blur-2xl border border-white/25 shadow-glass rounded-2xl z-10;
+    @apply absolute right-0 mt-2 origin-top-right bg-slate-900 border border-white/25 shadow-glass rounded-2xl z-10;
   }
 }
 
