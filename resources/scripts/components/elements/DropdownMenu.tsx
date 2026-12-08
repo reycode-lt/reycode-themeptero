@@ -1,4 +1,5 @@
 import React, { createRef } from 'react';
+import { createPortal } from 'react-dom';
 import styled from 'styled-components/macro';
 import tw from 'twin.macro';
 import Fade from '@/components/elements/Fade';
@@ -24,6 +25,7 @@ interface State {
 
 class DropdownMenu extends React.PureComponent<Props, State> {
     menu = createRef<HTMLDivElement>();
+    wrapper = createRef<HTMLDivElement>();
 
     state: State = {
         posX: 0,
@@ -40,7 +42,19 @@ class DropdownMenu extends React.PureComponent<Props, State> {
         if (this.state.visible && !prevState.visible && menu) {
             document.addEventListener('click', this.windowListener);
             document.addEventListener('contextmenu', this.contextMenuListener);
-            menu.style.left = `${Math.round(this.state.posX - menu.clientWidth)}px`;
+
+            const rect = this.wrapper.current?.getBoundingClientRect();
+            let top = rect ? rect.bottom : 0;
+            if (rect && rect.bottom + menu.clientHeight > window.innerHeight) {
+                top = Math.max(8, rect.top - menu.clientHeight);
+            }
+            menu.style.top = `${Math.round(top)}px`;
+
+            const left = Math.min(
+                Math.max(8, this.state.posX - menu.clientWidth),
+                window.innerWidth - menu.clientWidth - 8
+            );
+            menu.style.left = `${Math.round(left)}px`;
         }
 
         if (!this.state.visible && prevState.visible) {
@@ -84,21 +98,24 @@ class DropdownMenu extends React.PureComponent<Props, State> {
 
     render() {
         return (
-            <div>
+            <div ref={this.wrapper}>
                 {this.props.renderToggle(this.onClickHandler)}
-                <Fade timeout={150} in={this.state.visible} unmountOnExit>
-                    <div
-                        ref={this.menu}
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            this.setState({ visible: false });
-                        }}
-                        style={{ width: '12rem' }}
-                        css={tw`absolute bg-slate-900 p-2 rounded-2xl border border-white/25 shadow-glass text-white z-50`}
-                    >
-                        {this.props.children}
-                    </div>
-                </Fade>
+                {createPortal(
+                    <Fade timeout={150} in={this.state.visible} unmountOnExit>
+                        <div
+                            ref={this.menu}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                this.setState({ visible: false });
+                            }}
+                            style={{ width: '12rem' }}
+                            css={tw`fixed bg-slate-900 p-2 rounded-2xl border border-white/25 shadow-glass text-white z-50`}
+                        >
+                            {this.props.children}
+                        </div>
+                    </Fade>,
+                    document.body
+                )}
             </div>
         );
     }
